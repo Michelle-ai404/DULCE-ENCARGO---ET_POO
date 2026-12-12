@@ -34,7 +34,9 @@ public abstract class Pedido {
             throw new IllegalArgumentException("El código debe tener el formato PED-0000.");
         }
         this.codigo = codigo;
-        validarFecha(fechaEntrega);
+        if (fechaEntrega == null) {
+            throw new IllegalArgumentException("La fecha de entrega es obligatoria.");
+        }
         this.fechaEntrega = fechaEntrega;
         setEstado(estado);
         setCliente(cliente);

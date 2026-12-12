@@ -49,7 +49,7 @@ CREATE TABLE cupcake (
                           id_pedido  INT          NOT NULL,
                           docenas    INT          NOT NULL,
                           glaseado   VARCHAR(20)  NOT NULL,
-                          CONSTRAINT pk_cupcakes PRIMARY KEY (id_pedido),
+                          CONSTRAINT pk_cupcake PRIMARY KEY (id_pedido),
                           CONSTRAINT fk_cupcake_pedido FOREIGN KEY (id_pedido) REFERENCES pedido (id_pedido),
                           CONSTRAINT ck_cupcake_docenas CHECK (docenas BETWEEN 1 AND 20)
 );

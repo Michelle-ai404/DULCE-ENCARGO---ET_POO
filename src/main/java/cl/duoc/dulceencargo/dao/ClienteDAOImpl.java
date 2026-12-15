@@ -78,4 +78,19 @@ public class ClienteDAOImpl implements ClienteDAO {
             throw new PersistenciaException("No se pudo eliminar el cliente.", e);
         }
     }
+    @Override
+    public boolean existe(String rut) throws PersistenciaException {
+        String sql = "SELECT 1 FROM cliente WHERE rut = ?";
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, rut);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo consultar el cliente.", e);
+        }
+    }
+
+
 }

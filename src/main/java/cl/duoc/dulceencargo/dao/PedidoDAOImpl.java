@@ -214,4 +214,19 @@ public class PedidoDAOImpl implements PedidoDAO {
                     rs.getInt("cantidad"), rs.getString("tematica"), rs.getString("ded_galleta"));
         }
     }
+
+    @Override
+    public String siguienteCodigo() throws PersistenciaException {
+        String sql = "SELECT MAX(CAST(SUBSTRING(codigo, 5) AS UNSIGNED)) FROM pedido";
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            int ultimo = rs.next() ? rs.getInt(1) : 0;   // sin pedidos devuelve 0
+            return String.format("PED-%04d", ultimo + 1);
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo generar el código del pedido.", e);
+        }
+    }
+
+
 }

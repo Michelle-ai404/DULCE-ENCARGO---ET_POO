@@ -10,4 +10,5 @@ public interface ClienteDAO {
     void insertar(Cliente cliente) throws PersistenciaException;
     void actualizar(Cliente cliente) throws PersistenciaException;
     void eliminar(String rut) throws PersistenciaException;
+    boolean existe(String rut) throws PersistenciaException;
 }

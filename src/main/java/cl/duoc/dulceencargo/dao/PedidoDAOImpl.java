@@ -139,7 +139,7 @@ public class PedidoDAOImpl implements PedidoDAO {
                 ps.setInt(1, id);
                 ps.setInt(2, t.getPorciones());
                 ps.setString(3, t.getSabor());
-                ps.setString(4, t.obtenerDedicatoria());
+                ps.setString(4, aNulo(t.obtenerDedicatoria()));
                 ps.executeUpdate();
             }
         } else if (pedido instanceof Cupcakes c) {
@@ -156,7 +156,7 @@ public class PedidoDAOImpl implements PedidoDAO {
                 ps.setInt(1, id);
                 ps.setInt(2, g.getCantidad());
                 ps.setString(3, g.getTematica());
-                ps.setString(4, g.obtenerDedicatoria());
+                ps.setString(4, aNulo(g.obtenerDedicatoria()));
                 ps.executeUpdate();
             }
         } else {
@@ -170,7 +170,7 @@ public class PedidoDAOImpl implements PedidoDAO {
                     "UPDATE torta SET porciones = ?, sabor = ?, dedicatoria = ? WHERE id_pedido = " + ID_POR_CODIGO)) {
                 ps.setInt(1, t.getPorciones());
                 ps.setString(2, t.getSabor());
-                ps.setString(3, t.obtenerDedicatoria());
+                ps.setString(3, aNulo(t.obtenerDedicatoria()));
                 ps.setString(4, t.getCodigo());
                 ps.executeUpdate();
             }
@@ -187,35 +187,31 @@ public class PedidoDAOImpl implements PedidoDAO {
                     "UPDATE galleta SET cantidad = ?, tematica = ?, dedicatoria = ? WHERE id_pedido = " + ID_POR_CODIGO)) {
                 ps.setInt(1, g.getCantidad());
                 ps.setString(2, g.getTematica());
-                ps.setString(3, g.obtenerDedicatoria());
+                ps.setString(3, aNulo(g.obtenerDedicatoria()));
                 ps.setString(4, g.getCodigo());
                 ps.executeUpdate();
             }
         }
     }
+    private String aNulo(String texto) {
+        return (texto == null || texto.isEmpty()) ? null : texto;
+    }
 
     private Pedido armarPedido(ResultSet rs) throws SQLException {
-        // SUPUESTO: Cliente(String rut, String nombreCompleto, int telefono)
         Cliente cliente = new Cliente(rs.getString("rut"),
-                rs.getString("nombre_completo"), rs.getInt("telefono"));
+                rs.getString("nombre_completo"), rs.getString("telefono"));
         String codigo = rs.getString("codigo");
         LocalDate fecha = rs.getDate("fecha_entrega").toLocalDate();
         String estado = rs.getString("estado");
-
         if (rs.getObject("porciones") != null) {
-            // SUPUESTO: mismo patrón que Cupcakes
-            Torta t = new Torta(codigo, fecha, estado, cliente,
-                    rs.getInt("porciones"), rs.getString("sabor"));
-            t.establecerDedicatoria(rs.getString("ded_torta"));
-            return t;
+            return new Torta(codigo, fecha, estado, cliente,
+                    rs.getInt("porciones"), rs.getString("sabor"), rs.getString("ded_torta"));
         } else if (rs.getObject("docenas") != null) {
             return new Cupcakes(codigo, fecha, estado, cliente,
                     rs.getInt("docenas"), rs.getString("glaseado"));
         } else {
-            Galletas g = new Galletas(codigo, fecha, estado, cliente,
-                    rs.getInt("cantidad"), rs.getString("tematica"));
-            g.establecerDedicatoria(rs.getString("ded_galleta"));
-            return g;
+            return new Galletas(codigo, fecha, estado, cliente,
+                    rs.getInt("cantidad"), rs.getString("tematica"), rs.getString("ded_galleta"));
         }
     }
 }

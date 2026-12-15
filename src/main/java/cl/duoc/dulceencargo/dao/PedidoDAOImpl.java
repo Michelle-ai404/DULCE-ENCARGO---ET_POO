@@ -133,7 +133,8 @@ public class PedidoDAOImpl implements PedidoDAO {
     }
 
     private void insertarTipo(Connection con, Pedido pedido, int id) throws SQLException {
-        if (pedido instanceof Torta t) {
+        if (pedido instanceof Torta) {
+            Torta t = (Torta) pedido;
             try (PreparedStatement ps = con.prepareStatement(
                     "INSERT INTO torta (id_pedido, porciones, sabor, dedicatoria) VALUES (?, ?, ?, ?)")) {
                 ps.setInt(1, id);
@@ -142,7 +143,8 @@ public class PedidoDAOImpl implements PedidoDAO {
                 ps.setString(4, aNulo(t.obtenerDedicatoria()));
                 ps.executeUpdate();
             }
-        } else if (pedido instanceof Cupcakes c) {
+        } else if (pedido instanceof Cupcakes) {
+            Cupcakes c = (Cupcakes) pedido;
             try (PreparedStatement ps = con.prepareStatement(
                     "INSERT INTO cupcake (id_pedido, docenas, glaseado) VALUES (?, ?, ?)")) {
                 ps.setInt(1, id);
@@ -150,7 +152,8 @@ public class PedidoDAOImpl implements PedidoDAO {
                 ps.setString(3, c.getGlaseado());
                 ps.executeUpdate();
             }
-        } else if (pedido instanceof Galletas g) {
+        } else if (pedido instanceof Galletas) {
+            Galletas g = (Galletas) pedido;
             try (PreparedStatement ps = con.prepareStatement(
                     "INSERT INTO galleta (id_pedido, cantidad, tematica, dedicatoria) VALUES (?, ?, ?, ?)")) {
                 ps.setInt(1, id);
@@ -165,7 +168,8 @@ public class PedidoDAOImpl implements PedidoDAO {
     }
 
     private void actualizarTipo(Connection con, Pedido pedido) throws SQLException {
-        if (pedido instanceof Torta t) {
+        if (pedido instanceof Torta) {
+            Torta t = (Torta) pedido;
             try (PreparedStatement ps = con.prepareStatement(
                     "UPDATE torta SET porciones = ?, sabor = ?, dedicatoria = ? WHERE id_pedido = " + ID_POR_CODIGO)) {
                 ps.setInt(1, t.getPorciones());
@@ -174,7 +178,8 @@ public class PedidoDAOImpl implements PedidoDAO {
                 ps.setString(4, t.getCodigo());
                 ps.executeUpdate();
             }
-        } else if (pedido instanceof Cupcakes c) {
+        } else if (pedido instanceof Cupcakes) {
+            Cupcakes c = (Cupcakes) pedido;
             try (PreparedStatement ps = con.prepareStatement(
                     "UPDATE cupcake SET docenas = ?, glaseado = ? WHERE id_pedido = " + ID_POR_CODIGO)) {
                 ps.setInt(1, c.getDocenas());
@@ -182,7 +187,8 @@ public class PedidoDAOImpl implements PedidoDAO {
                 ps.setString(3, c.getCodigo());
                 ps.executeUpdate();
             }
-        } else if (pedido instanceof Galletas g) {
+        } else if (pedido instanceof Galletas) {
+            Galletas g = (Galletas) pedido;
             try (PreparedStatement ps = con.prepareStatement(
                     "UPDATE galleta SET cantidad = ?, tematica = ?, dedicatoria = ? WHERE id_pedido = " + ID_POR_CODIGO)) {
                 ps.setInt(1, g.getCantidad());
@@ -228,5 +234,44 @@ public class PedidoDAOImpl implements PedidoDAO {
         }
     }
 
+    @Override
+    public int contarActivosPorCliente(String rut) throws PersistenciaException {
+        String sql = "SELECT COUNT(*) FROM pedido p "
+                + "JOIN estado e ON e.id_estado = p.id_estado "
+                + "WHERE p.rut_cliente = ? AND e.nombre <> 'Entregado'";
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, rut);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : 0;
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo contar los pedidos del cliente.", e);
+        }
+    }
 
+    @Override
+    public int contarActivosPorTipo(String tipo) throws PersistenciaException {
+        String tabla;
+        if (tipo.equals("Torta")) {
+            tabla = "torta";
+        } else if (tipo.equals("Cupcakes")) {
+            tabla = "cupcake";
+        } else if (tipo.equals("Galletas")) {
+            tabla = "galleta";
+        } else {
+            throw new PersistenciaException("Tipo de pedido no reconocido.");
+        }
+        String sql = "SELECT COUNT(*) FROM " + tabla + " t "
+                + "JOIN pedido p ON p.id_pedido = t.id_pedido "
+                + "JOIN estado e ON e.id_estado = p.id_estado "
+                + "WHERE e.nombre <> 'Entregado'";
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            return rs.next() ? rs.getInt(1) : 0;
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo contar los pedidos por tipo.", e);
+        }
+    }
 }

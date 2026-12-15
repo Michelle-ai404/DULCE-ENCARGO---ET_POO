@@ -1,5 +1,7 @@
 package Controller;
 
+import cl.duoc.dulceencargo.dao.PersistenciaException;
+import cl.duoc.dulceencargo.repository.DulceEncargoRepository;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -9,15 +11,17 @@ import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import model.*;
-
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+import model.Pedido;
 
 public class MainController {
+
+    private final DulceEncargoRepository repositorio = new DulceEncargoRepository();
 
     @FXML private TextField txtBuscar;
     @FXML private TableView<Pedido> tablaPedidos;
@@ -33,14 +37,21 @@ public class MainController {
     public void initialize() {
         colCodigo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCodigo()));
         colCliente.setCellValueFactory(data -> new SimpleStringProperty(
-                data.getValue().getCliente().getNombreCompleto() + " (" + data.getValue().getCliente().getRut() + ")"
-        ));
+                data.getValue().getCliente().getNombreCompleto() + " (" + data.getValue().getCliente().getRut() + ")"));
         colFecha.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getFechaEntregaFormateada()));
         colEstado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado()));
         colTotal.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().calcularPrecio()).asObject());
 
-        cargarDatosDePrueba();
+        cargarPedidos();
         configurarBusquedaEnTiempoReal();
+    }
+
+    private void cargarPedidos() {
+        try {
+            listaPedidos.setAll(repositorio.listarPedidos());
+        } catch (PersistenciaException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
+        }
     }
 
     private void configurarBusquedaEnTiempoReal() {
@@ -66,24 +77,11 @@ public class MainController {
         tablaPedidos.setItems(pedidosOrdenados);
     }
 
-    private void cargarDatosDePrueba() {
-        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        String fecha1 = LocalDate.now().plusDays(5).format(fmt);
-        String fecha2 = LocalDate.now().plusDays(10).format(fmt);
-
-        Cliente c1 = new Cliente("12.345.678-9", "Ana Pérez", "912345678");
-        listaPedidos.add(new Torta("PED-0001", fecha1, c1, 15, "Lúcuma", "Feliz Cumpleaños"));
-        listaPedidos.add(new Cupcakes("PED-0002", fecha2, c1, 2, "Fondant"));
-    }
-
     @FXML
     private void abrirFormularioNuevo() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/form-pedido.fxml"));
             Scene scene = new Scene(loader.load());
-
-            FormPedidoController formController = loader.getController();
-            formController.setListaPedidos(listaPedidos);
 
             Stage modal = new Stage();
             modal.setTitle("Nuevo Pedido - Dulce Encargo");
@@ -92,9 +90,10 @@ public class MainController {
             modal.setScene(scene);
             modal.setResizable(false);
             modal.showAndWait();
+
+            cargarPedidos();
         } catch (Exception e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir formulario", "No se pudo cargar la ventana: " + e.getMessage());
-            e.printStackTrace();
         }
     }
 
@@ -107,9 +106,13 @@ public class MainController {
         }
         try {
             seleccionado.avanzarEstado();
+            repositorio.actualizarPedido(seleccionado);
             tablaPedidos.refresh();
         } catch (IllegalStateException e) {
             mostrarAlerta(Alert.AlertType.INFORMATION, "Estado final", e.getMessage());
+        } catch (PersistenciaException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
+            cargarPedidos();
         }
     }
 
@@ -120,7 +123,12 @@ public class MainController {
             mostrarAlerta(Alert.AlertType.WARNING, "Sin selección", "Selecciona un pedido para eliminar.");
             return;
         }
-        listaPedidos.remove(seleccionado);
+        try {
+            repositorio.eliminarPedido(seleccionado.getCodigo());
+            cargarPedidos();
+        } catch (PersistenciaException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
+        }
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {

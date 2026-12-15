@@ -14,7 +14,6 @@
 
     <Label text="✦ Registrar Nuevo Pedido ✦" styleClass="titulo-pasteleria"/>
 
-    <!-- Datos del Cliente -->
     <Label text="Datos del Cliente" style="-fx-font-weight: bold; -fx-text-fill: #8E4466;"/>
     <GridPane hgap="10" vgap="10">
         <columnConstraints>
@@ -34,7 +33,6 @@
 
     <Separator/>
 
-    <!-- Datos Generales del Pedido -->
     <Label text="Detalle del Encargo" style="-fx-font-weight: bold; -fx-text-fill: #8E4466;"/>
     <GridPane hgap="10" vgap="10">
         <columnConstraints>
@@ -52,7 +50,6 @@
         <ComboBox fx:id="cmbTipoProducto" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
     </GridPane>
 
-    <!-- Panel dinámico: TORTA -->
     <GridPane fx:id="panelTorta" hgap="10" vgap="10">
         <columnConstraints>
             <ColumnConstraints prefWidth="140"/>
@@ -65,20 +62,18 @@
         <ComboBox fx:id="cmbSaborTorta" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
     </GridPane>
 
-    <!-- Panel dinámico: CUPCAKES -->
     <GridPane fx:id="panelCupcakes" hgap="10" vgap="10" visible="false" managed="false">
         <columnConstraints>
             <ColumnConstraints prefWidth="140"/>
             <ColumnConstraints hgrow="ALWAYS"/>
         </columnConstraints>
-        <Label text="Cajas (1 - 10):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Label text="Docenas (1 - 20):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
         <TextField fx:id="txtCajas" promptText="Ej: 2" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
         <Label text="Cobertura:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
         <ComboBox fx:id="cmbCobertura" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
     </GridPane>
 
-    <!-- Panel dinámico: GALLETAS -->
     <GridPane fx:id="panelGalletas" hgap="10" vgap="10" visible="false" managed="false">
         <columnConstraints>
             <ColumnConstraints prefWidth="140"/>
@@ -91,7 +86,6 @@
         <ComboBox fx:id="cmbTematica" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
     </GridPane>
 
-    <!-- Dedicatoria (para Torta y Galletas) -->
     <GridPane fx:id="panelDedicatoria" hgap="10" vgap="10">
         <columnConstraints>
             <ColumnConstraints prefWidth="140"/>
@@ -101,7 +95,6 @@
         <TextField fx:id="txtDedicatoria" promptText="Máx. 40 caracteres" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
     </GridPane>
 
-    <!-- Botones de acción -->
     <HBox spacing="12" alignment="CENTER_RIGHT">
         <padding><Insets top="8"/></padding>
         <Button text="Cancelar" onAction="#cerrarVentana" styleClass="btn-secundario"/>

@@ -10,6 +10,7 @@ public class Cliente {
         setNombreCompleto(nombreCompleto);
         setTelefono(telefono);
     }
+
     public String getRut() {
         return rut;
     }
@@ -19,8 +20,8 @@ public class Cliente {
             throw new IllegalArgumentException("El RUT del cliente es obligatorio.");
         }
         String rutLimpio = rut.trim().toUpperCase();
-        // Valida formato con o sin puntos, guion y dígito verificador (ej: 12.345.678-9 o 12345678-K)
-        if (!rutLimpio.matches("^(\\d{1,2}\\.?\\d{3}\\.?\\d{3})-[\\dK]$")) {
+        int largo = rutLimpio.length();
+        if (largo < 9 || largo > 12 || rutLimpio.charAt(largo - 2) != '-') {
             throw new IllegalArgumentException("Formato de RUT inválido. Ejemplo válido: 12.345.678-9.");
         }
         this.rut = rutLimpio;
@@ -34,6 +35,9 @@ public class Cliente {
         if (nombreCompleto == null || nombreCompleto.trim().length() < 3) {
             throw new IllegalArgumentException("El nombre completo debe tener al menos 3 caracteres.");
         }
+        if (nombreCompleto.trim().length() > 100) {
+            throw new IllegalArgumentException("El nombre completo no puede superar los 100 caracteres.");
+        }
         this.nombreCompleto = nombreCompleto.trim();
     }
 
@@ -42,10 +46,19 @@ public class Cliente {
     }
 
     public void setTelefono(String telefono) {
-        if (telefono == null || !telefono.trim().matches("^\\d{9}$")) {
+        if (telefono == null || telefono.trim().length() != 9 || !soloDigitos(telefono.trim())) {
             throw new IllegalArgumentException("El teléfono debe contener exactamente 9 dígitos numéricos (ej: 912345678).");
         }
         this.telefono = telefono.trim();
+    }
+
+    private boolean soloDigitos(String texto) {
+        for (int i = 0; i < texto.length(); i++) {
+            if (!Character.isDigit(texto.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override

@@ -12,7 +12,6 @@ public class Cupcakes extends Pedido {
         setGlaseado(glaseado);
     }
 
-    // Constructor para reconstrucción desde Base de Datos
     public Cupcakes(String codigo, LocalDate fechaEntrega, String estado, Cliente cliente, int docenas, String glaseado) {
         super(codigo, fechaEntrega, estado, cliente);
         setDocenas(docenas);
@@ -22,7 +21,6 @@ public class Cupcakes extends Pedido {
     public int getDocenas() {
         return docenas;
     }
-    //Valida el rango de docenas (1 a 20)
     public void setDocenas(int docenas) {
         if (docenas < 1 || docenas > 20) {
             throw new IllegalArgumentException("La cantidad de cupcakes debe estar entre 1 y 20 docenas.");
@@ -33,7 +31,6 @@ public class Cupcakes extends Pedido {
     public String getGlaseado() {
         return glaseado;
     }
-    //Valida el glaseado permitido
     public void setGlaseado(String glaseado) {
         if (glaseado == null) {
             throw new IllegalArgumentException("El glaseado no puede ser nulo.");
@@ -49,7 +46,6 @@ public class Cupcakes extends Pedido {
             throw new IllegalArgumentException("Glaseado inválido. Opciones permitidas: Crema, Fondant o Chocolate.");
         }
     }
-    //Calculo del recargo si lleva fondant
     @Override
     public int calcularPrecio() {
         int total = docenas * 9000;

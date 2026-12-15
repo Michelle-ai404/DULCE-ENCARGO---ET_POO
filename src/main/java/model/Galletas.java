@@ -13,7 +13,6 @@ public class Galletas extends Pedido implements Personalizable {
         setTematica(tematica);
         establecerDedicatoria(dedicatoria);
     }
-        // Constructor para reconstrucción desde Base de Datos
     public Galletas(String codigo, LocalDate fechaEntrega, String estado, Cliente cliente, int cantidad, String tematica, String dedicatoria) {
             super(codigo, fechaEntrega, estado, cliente);
             setCantidad(cantidad);

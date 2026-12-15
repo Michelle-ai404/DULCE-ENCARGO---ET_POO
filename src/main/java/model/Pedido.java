@@ -6,6 +6,7 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 
 public abstract class Pedido {
+    private int id;
     private final String codigo;
     private LocalDate fechaEntrega;
     private String estado;
@@ -13,38 +14,54 @@ public abstract class Pedido {
 
     private static final String[] ESTADOS_VALIDOS = {
             "Recibido", "En preparación", "Listo", "Entregado"
-
     };
 
-    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
+    private static final DateTimeFormatter FORMATO_FECHA =
+            DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
     public Pedido(String codigo, String fechaEntregaStr, Cliente cliente) {
-        if (codigo == null || !codigo.matches("^PED-\\d{4}$")) {
-            throw new IllegalArgumentException("El código debe tener el formato PED-0000 (ej. PED-0001).");
-        }
-        this.codigo = codigo;
+        this.codigo = validarCodigo(codigo);
         setFechaEntrega(fechaEntregaStr);
         setCliente(cliente);
-        this.estado = ESTADOS_VALIDOS[0]; // Inicia siempre en "Recibido"
+        this.estado = ESTADOS_VALIDOS[0];
     }
 
-    // Constructor sobrecargado + excepciones por si se recibe LocalDate directo desde la BD
     public Pedido(String codigo, LocalDate fechaEntrega, String estado, Cliente cliente) {
-        if (codigo == null || !codigo.matches("^PED-\\d{4}$")) {
-            throw new IllegalArgumentException("El código debe tener el formato PED-0000.");
-        }
-        this.codigo = codigo;
+        this.codigo = validarCodigo(codigo);
         if (fechaEntrega == null) {
             throw new IllegalArgumentException("La fecha de entrega es obligatoria.");
         }
         this.fechaEntrega = fechaEntrega;
         setEstado(estado);
         setCliente(cliente);
-
     }
+
     public abstract int calcularPrecio();
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        if (id < 0) {
+            throw new IllegalArgumentException("El identificador no puede ser negativo.");
+        }
+        this.id = id;
+    }
+
     public String getCodigo() {
+        return codigo;
+    }
+
+    private String validarCodigo(String codigo) {
+        if (codigo == null || codigo.length() != 8 || !codigo.startsWith("PED-")) {
+            throw new IllegalArgumentException("El código debe tener el formato PED-0000 (ej. PED-0001).");
+        }
+        for (int i = 4; i < 8; i++) {
+            if (!Character.isDigit(codigo.charAt(i))) {
+                throw new IllegalArgumentException("El código debe tener el formato PED-0000 (ej. PED-0001).");
+            }
+        }
         return codigo;
     }
 
@@ -68,16 +85,15 @@ public abstract class Pedido {
             throw new IllegalArgumentException("Formato de fecha inválido. Use dd/mm/aaaa.");
         }
     }
+
     private void validarFecha(LocalDate fecha) {
-        if (fecha == null) {
-            throw new IllegalArgumentException("La fecha de entrega es obligatoria.");
-        }
         LocalDate hoy = LocalDate.now();
         LocalDate maxFecha = hoy.plusDays(60);
         if (fecha.isBefore(hoy) || fecha.isAfter(maxFecha)) {
             throw new IllegalArgumentException("La fecha de entrega debe estar entre hoy y máximo 60 días corridos.");
         }
     }
+
     public String getEstado() {
         return estado;
     }
@@ -112,7 +128,4 @@ public abstract class Pedido {
         }
         this.cliente = cliente;
     }
-
 }
-
-

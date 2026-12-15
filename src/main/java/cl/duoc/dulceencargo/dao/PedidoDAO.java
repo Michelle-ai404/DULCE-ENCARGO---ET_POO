@@ -13,4 +13,6 @@ public interface PedidoDAO {
     void eliminar(String codigo) throws PersistenciaException;
 
     String siguienteCodigo() throws PersistenciaException;
+    int contarActivosPorCliente(String rut) throws PersistenciaException;
+    int contarActivosPorTipo(String tipo) throws PersistenciaException;
 }

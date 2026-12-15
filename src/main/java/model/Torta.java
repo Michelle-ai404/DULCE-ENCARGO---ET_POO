@@ -14,7 +14,6 @@ public class Torta extends Pedido implements Personalizable {
         establecerDedicatoria(dedicatoria);
     }
 
-    // Constructor para reconstrucción desde Base de Datos
     public Torta(String codigo, LocalDate fechaEntrega, String estado, Cliente cliente, int porciones, String sabor, String dedicatoria) {
         super(codigo, fechaEntrega, estado, cliente);
         setPorciones(porciones);

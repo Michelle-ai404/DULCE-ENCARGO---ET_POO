@@ -12,85 +12,91 @@ import java.util.List;
 
 public class ClienteDAOImpl implements ClienteDAO {
 
-    private static final int ERROR_DUPLICADO = 1062;
-    private static final int ERROR_CLAVE_FORANEA = 1451;
+    private static final String SELECT_TODOS =
+            "SELECT rut, nombre_completo, telefono FROM cliente ORDER BY nombre_completo";
+
+    private static final String EXISTE = "SELECT 1 FROM cliente WHERE rut = ?";
+
+    private static final String INSERT =
+            "INSERT INTO cliente(rut, nombre_completo, telefono) VALUES (?, ?, ?)";
+
+    private static final String UPDATE =
+            "UPDATE cliente SET nombre_completo = ?, telefono = ? WHERE rut = ?";
+
+    private static final String DELETE = "DELETE FROM cliente WHERE rut = ?";
 
     @Override
     public List<Cliente> obtenerTodos() throws PersistenciaException {
-        String sql = "SELECT rut, nombre_completo, telefono FROM cliente ORDER BY nombre_completo";
-        List<Cliente> clientes = new ArrayList<>();
+        List<Cliente> lista = new ArrayList<>();
         try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);
+             PreparedStatement ps = con.prepareStatement(SELECT_TODOS);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                clientes.add(new Cliente(rs.getString("rut"),
-                        rs.getString("nombre_completo"), rs.getString("telefono")));
+                lista.add(new Cliente(
+                        rs.getString("rut"),
+                        rs.getString("nombre_completo"),
+                        rs.getString("telefono")));
             }
         } catch (SQLException e) {
-            throw new PersistenciaException("No se pudo obtener la lista de clientes.", e);
+            throw new PersistenciaException(
+                    "Error al leer los clientes. No fue posible conectarse a la base de datos.", e);
         }
-        return clientes;
+        return lista;
     }
 
-    @Override
-    public void insertar(Cliente cliente) throws PersistenciaException {
-        String sql = "INSERT INTO cliente (rut, nombre_completo, telefono) VALUES (?, ?, ?)";
-        try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, cliente.getRut());
-            ps.setString(2, cliente.getNombreCompleto());
-            ps.setInt(3, Integer.parseInt(cliente.getTelefono()));
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            if (e.getErrorCode() == ERROR_DUPLICADO) {
-                throw new PersistenciaException("Ya existe un cliente con el RUT " + cliente.getRut() + ".", e);
-            }
-            throw new PersistenciaException("No se pudo guardar el cliente.", e);
-        }
-    }
-
-    @Override
-    public void actualizar(Cliente cliente) throws PersistenciaException {
-        // El RUT es la clave: solo se usa para ubicar al cliente.
-        String sql = "UPDATE cliente SET nombre_completo = ?, telefono = ? WHERE rut = ?";
-        try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, cliente.getNombreCompleto());
-            ps.setInt(2, Integer.parseInt(cliente.getTelefono()));
-            ps.setString(3, cliente.getRut());
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new PersistenciaException("No se pudo actualizar el cliente.", e);
-        }
-    }
-
-    @Override
-    public void eliminar(String rut) throws PersistenciaException {
-        String sql = "DELETE FROM cliente WHERE rut = ?";
-        try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, rut);
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            if (e.getErrorCode() == ERROR_CLAVE_FORANEA) {
-                throw new PersistenciaException("No se puede eliminar: el cliente tiene pedidos asociados.", e);
-            }
-            throw new PersistenciaException("No se pudo eliminar el cliente.", e);
-        }
-    }
     @Override
     public boolean existe(String rut) throws PersistenciaException {
-        String sql = "SELECT 1 FROM cliente WHERE rut = ?";
         try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+             PreparedStatement ps = con.prepareStatement(EXISTE)) {
             ps.setString(1, rut);
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next();
             }
         } catch (SQLException e) {
-            throw new PersistenciaException("No se pudo consultar el cliente.", e);
+            throw new PersistenciaException("No se pudo consultar el cliente " + rut + ".", e);
         }
     }
 
+    @Override
+    public void insertar(Cliente cliente) throws PersistenciaException {
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(INSERT)) {
+            ps.setString(1, cliente.getRut());
+            ps.setString(2, cliente.getNombreCompleto());
+            ps.setInt(3, Integer.parseInt(cliente.getTelefono()));
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo registrar el cliente " + cliente.getRut() + ".", e);
+        }
+    }
 
+    @Override
+    public void actualizar(Cliente cliente) throws PersistenciaException {
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(UPDATE)) {
+            ps.setString(1, cliente.getNombreCompleto());
+            ps.setInt(2, Integer.parseInt(cliente.getTelefono()));
+            ps.setString(3, cliente.getRut());
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No se pudo actualizar el cliente " + cliente.getRut()
+                        + ": no existe en la base de datos.");
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo actualizar el cliente " + cliente.getRut() + ".", e);
+        }
+    }
+
+    @Override
+    public void eliminar(String rut) throws PersistenciaException {
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(DELETE)) {
+            ps.setString(1, rut);
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No se pudo eliminar el cliente: no existe en la base de datos.");
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException(
+                    "No se pudo eliminar el cliente. Verifica que no tenga pedidos asociados.", e);
+        }
+    }
 }

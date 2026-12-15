@@ -2,6 +2,7 @@ package Controller;
 
 import cl.duoc.dulceencargo.dao.PersistenciaException;
 import cl.duoc.dulceencargo.repository.DulceEncargoRepository;
+import cl.duoc.dulceencargo.repository.ReglaNegocioException;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -58,8 +59,6 @@ public class FormPedidoController {
         cmbTematica.setValue("Cumpleaños");
 
         cmbTipoProducto.valueProperty().addListener((obs, anterior, nuevoTipo) -> actualizarCamposVisibles(nuevoTipo));
-
-        // El código lo genera el sistema (PED-0001, PED-0002...) y no se puede editar.
         txtCodigo.setEditable(false);
         try {
             txtCodigo.setText(repositorio.siguienteCodigo());
@@ -100,30 +99,26 @@ public class FormPedidoController {
             String tipo = cmbTipoProducto.getValue();
 
             Pedido nuevoPedido;
-            switch (tipo) {
-                case "Torta" -> {
-                    int porciones = leerEntero(txtPorciones.getText(), "Las porciones deben ser un número entero.");
-                    nuevoPedido = new Torta(codigo, fechaStr, cliente, porciones, cmbSaborTorta.getValue(), txtDedicatoria.getText());
-                }
-                case "Cupcakes" -> {
-                    int docenas = leerEntero(txtCajas.getText(), "Las docenas deben ser un número entero.");
-                    nuevoPedido = new Cupcakes(codigo, fechaStr, cliente, docenas, cmbCobertura.getValue());
-                }
-                case "Galletas" -> {
-                    int unidades = leerEntero(txtUnidades.getText(), "La cantidad de galletas debe ser un número entero.");
-                    nuevoPedido = new Galletas(codigo, fechaStr, cliente, unidades, cmbTematica.getValue(), txtDedicatoria.getText());
-                }
-                default -> throw new IllegalArgumentException("Tipo de producto no válido.");
+            if (tipo.equals("Torta")) {
+                int porciones = leerEntero(txtPorciones.getText(), "Las porciones deben ser un número entero.");
+                nuevoPedido = new Torta(codigo, fechaStr, cliente, porciones, cmbSaborTorta.getValue(), txtDedicatoria.getText());
+            } else if (tipo.equals("Cupcakes")) {
+                int docenas = leerEntero(txtCajas.getText(), "Las docenas deben ser un número entero.");
+                nuevoPedido = new Cupcakes(codigo, fechaStr, cliente, docenas, cmbCobertura.getValue());
+            } else if (tipo.equals("Galletas")) {
+                int unidades = leerEntero(txtUnidades.getText(), "La cantidad de galletas debe ser un número entero.");
+                nuevoPedido = new Galletas(codigo, fechaStr, cliente, unidades, cmbTematica.getValue(), txtDedicatoria.getText());
+            } else {
+                throw new IllegalArgumentException("Tipo de producto no válido.");
             }
 
             if (listaPedidos != null) {
-                boolean codigoExiste = listaPedidos.stream()
-                        .anyMatch(p -> p.getCodigo().equalsIgnoreCase(nuevoPedido.getCodigo()));
-                if (codigoExiste) {
-                    throw new IllegalArgumentException("Ya existe un pedido con el código " + nuevoPedido.getCodigo() + ".");
+                for (Pedido p : listaPedidos) {
+                    if (p.getCodigo().equalsIgnoreCase(nuevoPedido.getCodigo())) {
+                        throw new IllegalArgumentException("Ya existe un pedido con el código " + nuevoPedido.getCodigo() + ".");
+                    }
                 }
             }
-
 
             repositorio.guardarPedido(nuevoPedido);
             if (listaPedidos != null) {
@@ -133,6 +128,8 @@ public class FormPedidoController {
 
         } catch (IllegalArgumentException e) {
             mostrarError("Datos inválidos", e.getMessage());
+        } catch (ReglaNegocioException e) {
+            mostrarError("Regla de negocio", e.getMessage());
         } catch (PersistenciaException e) {
             mostrarErrorBD(e.getMessage());
         }

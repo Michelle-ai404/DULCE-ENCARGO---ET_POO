@@ -1,0 +1,109 @@
+/* Fondo crema vainilla suave */
+.root {
+    -fx-background-color: #FFF8F9;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* Títulos */
+.titulo-pasteleria {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8E4466;
+}
+
+.subtitulo-pasteleria {
+    -fx-font-size: 12px;
+    -fx-text-fill: #B07289;
+}
+
+/* Campos de texto y selectores */
+.text-field, .combo-box, .date-picker {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #F3C6D3;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-padding: 5px 12px;
+}
+
+.text-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #E07A9E;
+}
+
+/* Botón principal (Rosa frambuesa) */
+.btn-primario {
+    -fx-background-color: #E57A9B;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 18px;
+    -fx-padding: 8px 18px;
+    -fx-cursor: hand;
+}
+
+.btn-primario:hover {
+    -fx-background-color: #D46285;
+}
+
+/* Botón secundario (Rosa pastel suave) */
+.btn-secundario {
+    -fx-background-color: #FCE4EC;
+    -fx-text-fill: #8E4466;
+    -fx-font-weight: bold;
+    -fx-border-color: #F4B8CC;
+    -fx-border-radius: 18px;
+    -fx-background-radius: 18px;
+    -fx-padding: 7px 16px;
+    -fx-cursor: hand;
+}
+
+.btn-secundario:hover {
+    -fx-background-color: #F8BBD0;
+}
+
+/* Botón eliminar */
+.btn-peligro {
+    -fx-background-color: #FFE5E5;
+    -fx-text-fill: #B84A4A;
+    -fx-border-color: #F5B7B7;
+    -fx-border-radius: 18px;
+    -fx-background-radius: 18px;
+    -fx-padding: 7px 16px;
+    -fx-cursor: hand;
+}
+
+.btn-peligro:hover {
+    -fx-background-color: #FAD2D2;
+}
+
+/* Tabla de pedidos */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #F3C6D3;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 4px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #FCE4EC;
+    -fx-background-radius: 10px 10px 0 0;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 36px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #7D3C58;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #FFFBFD;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #F8BBD0;
+    -fx-text-fill: #4A2333;
+}

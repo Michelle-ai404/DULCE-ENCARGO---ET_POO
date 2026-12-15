@@ -1,5 +1,7 @@
 package Controller;
 
+import cl.duoc.dulceencargo.dao.PersistenciaException;
+import cl.duoc.dulceencargo.repository.DulceEncargoRepository;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -35,6 +37,7 @@ public class FormPedidoController {
 
     private ObservableList<Pedido> listaPedidos;
     private final DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private final DulceEncargoRepository repositorio = new DulceEncargoRepository();
 
     public void setListaPedidos(ObservableList<Pedido> listaPedidos) {
         this.listaPedidos = listaPedidos;
@@ -55,6 +58,14 @@ public class FormPedidoController {
         cmbTematica.setValue("Cumpleaños");
 
         cmbTipoProducto.valueProperty().addListener((obs, anterior, nuevoTipo) -> actualizarCamposVisibles(nuevoTipo));
+
+        // El código lo genera el sistema (PED-0001, PED-0002...) y no se puede editar.
+        txtCodigo.setEditable(false);
+        try {
+            txtCodigo.setText(repositorio.siguienteCodigo());
+        } catch (PersistenciaException e) {
+            mostrarErrorBD(e.getMessage());
+        }
     }
 
     private void actualizarCamposVisibles(String tipo) {
@@ -111,13 +122,19 @@ public class FormPedidoController {
                 if (codigoExiste) {
                     throw new IllegalArgumentException("Ya existe un pedido con el código " + nuevoPedido.getCodigo() + ".");
                 }
-                listaPedidos.add(nuevoPedido);
             }
 
+
+            repositorio.guardarPedido(nuevoPedido);
+            if (listaPedidos != null) {
+                listaPedidos.add(nuevoPedido);
+            }
             cerrarVentana();
 
         } catch (IllegalArgumentException e) {
             mostrarError("Datos inválidos", e.getMessage());
+        } catch (PersistenciaException e) {
+            mostrarErrorBD(e.getMessage());
         }
     }
 
@@ -139,6 +156,14 @@ public class FormPedidoController {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle(titulo);
         alert.setHeaderText("Revisa los datos ingresados");
+        alert.setContentText(mensaje);
+        alert.showAndWait();
+    }
+
+    private void mostrarErrorBD(String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error de base de datos");
+        alert.setHeaderText(null);
         alert.setContentText(mensaje);
         alert.showAndWait();
     }

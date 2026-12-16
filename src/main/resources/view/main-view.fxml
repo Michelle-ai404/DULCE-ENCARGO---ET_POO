@@ -24,6 +24,7 @@
             <columns>
                 <TableColumn fx:id="colCodigo" text="Código" prefWidth="100"/>
                 <TableColumn fx:id="colCliente" text="Cliente" prefWidth="200"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="200" />
                 <TableColumn fx:id="colFecha" text="Fecha Entrega" prefWidth="120"/>
                 <TableColumn fx:id="colEstado" text="Estado" prefWidth="130"/>
                 <TableColumn fx:id="colTotal" text="Total ($)" prefWidth="100"/>

@@ -27,6 +27,7 @@ public class MainController {
     @FXML private TableView<Pedido> tablaPedidos;
     @FXML private TableColumn<Pedido, String> colCodigo;
     @FXML private TableColumn<Pedido, String> colCliente;
+    @FXML private TableColumn<Pedido, String> colTipo;
     @FXML private TableColumn<Pedido, String> colFecha;
     @FXML private TableColumn<Pedido, String> colEstado;
     @FXML private TableColumn<Pedido, Integer> colTotal;
@@ -38,6 +39,7 @@ public class MainController {
         colCodigo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCodigo()));
         colCliente.setCellValueFactory(data -> new SimpleStringProperty(
                 data.getValue().getCliente().getNombreCompleto() + " (" + data.getValue().getCliente().getRut() + ")"));
+        colTipo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getClass().getSimpleName()));
         colFecha.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getFechaEntregaFormateada()));
         colEstado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado()));
         colTotal.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().calcularPrecio()).asObject());
@@ -53,6 +55,7 @@ public class MainController {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
         }
     }
+
 
     private void configurarBusquedaEnTiempoReal() {
         FilteredList<Pedido> pedidosFiltrados = new FilteredList<>(listaPedidos, p -> true);

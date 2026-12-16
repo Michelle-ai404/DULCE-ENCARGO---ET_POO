@@ -54,6 +54,7 @@ public class ClienteDAOImpl implements ClienteDAO {
             }
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudo consultar el cliente " + rut + ".", e);
+
         }
     }
 

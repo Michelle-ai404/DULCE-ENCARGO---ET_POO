@@ -39,6 +39,7 @@ public class FormPedidoController {
     private ObservableList<Pedido> listaPedidos;
     private final DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private final DulceEncargoRepository repositorio = new DulceEncargoRepository();
+    private Pedido pedidoEnEdicion;
 
     public void setListaPedidos(ObservableList<Pedido> listaPedidos) {
         this.listaPedidos = listaPedidos;
@@ -67,6 +68,33 @@ public class FormPedidoController {
         }
     }
 
+    private void actualizarPedidoExistente() throws PersistenciaException {
+        Pedido p = pedidoEnEdicion;
+
+        p.setCliente(new Cliente(txtRut.getText(), txtNombre.getText(), txtTelefono.getText()));
+        if (!dpFechaEntrega.getValue().equals(p.getFechaEntrega())) {
+            p.setFechaEntrega(dpFechaEntrega.getValue().format(formatoFecha));
+        }
+
+        if (p instanceof Torta) {
+            Torta t = (Torta) p;
+            t.setPorciones(leerEntero(txtPorciones.getText(), "Las porciones deben ser un número entero."));
+            t.setSabor(cmbSaborTorta.getValue());
+            t.establecerDedicatoria(txtDedicatoria.getText());
+        } else if (p instanceof Cupcakes) {
+            Cupcakes c = (Cupcakes) p;
+            c.setDocenas(leerEntero(txtCajas.getText(), "Las docenas deben ser un número entero."));
+            c.setGlaseado(cmbCobertura.getValue());
+        } else if (p instanceof Galletas) {
+            Galletas g = (Galletas) p;
+            g.setCantidad(leerEntero(txtUnidades.getText(), "La cantidad de galletas debe ser un número entero."));
+            g.setTematica(cmbTematica.getValue());
+            g.establecerDedicatoria(txtDedicatoria.getText());
+        }
+
+        repositorio.actualizarPedido(p);
+    }
+
     private void actualizarCamposVisibles(String tipo) {
         boolean esTorta = "Torta".equals(tipo);
         boolean esCupcakes = "Cupcakes".equals(tipo);
@@ -85,12 +113,49 @@ public class FormPedidoController {
         panelDedicatoria.setVisible(tieneDedicatoria);
         panelDedicatoria.setManaged(tieneDedicatoria);
     }
+    public void setPedidoParaEditar(Pedido pedido) {
+        this.pedidoEnEdicion = pedido;
+
+        txtRut.setText(pedido.getCliente().getRut());
+        txtNombre.setText(pedido.getCliente().getNombreCompleto());
+        txtTelefono.setText(pedido.getCliente().getTelefono());
+        txtCodigo.setText(pedido.getCodigo());
+        dpFechaEntrega.setValue(pedido.getFechaEntrega());
+
+        if (pedido instanceof Torta) {
+            Torta t = (Torta) pedido;
+            cmbTipoProducto.setValue("Torta");
+            txtPorciones.setText(String.valueOf(t.getPorciones()));
+            cmbSaborTorta.setValue(t.getSabor());
+            txtDedicatoria.setText(t.obtenerDedicatoria());
+        } else if (pedido instanceof Cupcakes) {
+            Cupcakes c = (Cupcakes) pedido;
+            cmbTipoProducto.setValue("Cupcakes");
+            txtCajas.setText(String.valueOf(c.getDocenas()));
+            cmbCobertura.setValue(c.getGlaseado());
+        } else if (pedido instanceof Galletas) {
+            Galletas g = (Galletas) pedido;
+            cmbTipoProducto.setValue("Galletas");
+            txtUnidades.setText(String.valueOf(g.getCantidad()));
+            cmbTematica.setValue(g.getTematica());
+            txtDedicatoria.setText(g.obtenerDedicatoria());
+        }
+
+        cmbTipoProducto.setDisable(true);
+        txtRut.setDisable(true);
+    }
 
     @FXML
     private void guardarPedido() {
         try {
             if (dpFechaEntrega.getValue() == null) {
                 throw new IllegalArgumentException("Debes seleccionar una fecha de entrega.");
+            }
+
+            if (pedidoEnEdicion != null) {
+                actualizarPedidoExistente();
+                cerrarVentana();
+                return;
             }
 
             Cliente cliente = new Cliente(txtRut.getText(), txtNombre.getText(), txtTelefono.getText());

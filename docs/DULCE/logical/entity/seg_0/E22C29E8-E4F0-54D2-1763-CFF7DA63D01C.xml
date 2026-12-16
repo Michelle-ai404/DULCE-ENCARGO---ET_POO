@@ -1,0 +1,98 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="E22C29E8-E4F0-54D2-1763-CFF7DA63D01C" name="GALLETA">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:24:33 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_pedido" id="23207C74-101C-A650-AFC4-5D9EE76678BE">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:31:01 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="cantidad" id="EDB32E81-2D77-5892-D5B1-E31EAC605B10">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:31:12 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="tematica" id="D6211A27-785C-1B56-4804-A35FC1C68894">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:31:18 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="dedicatoria" id="ACFD4467-7FEC-A13C-3A27-D991B3EBADAC">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:31:25 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>40,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id pedido" id="26DA387C-A733-B4E3-F787-418AE0D79FB6">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:40:49 UTC</createdTime>
+<generatorID>38FE13E8-6224-BB39-9DF1-1A204628D12C</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<referedAttribute>6EDB898A-6634-6056-4E4E-DAECEEB9D9E1</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="CE9CFFB2-2FF5-2FA2-7A5C-3DCABE82EB53" name="GALLETAS PK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:31:34 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>26DA387C-A733-B4E3-F787-418AE0D79FB6</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

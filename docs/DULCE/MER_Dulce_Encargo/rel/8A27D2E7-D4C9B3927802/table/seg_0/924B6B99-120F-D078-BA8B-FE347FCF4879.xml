@@ -1,0 +1,82 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="924B6B99-120F-D078-BA8B-FE347FCF4879" name="ESTADO">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>A3E3E14A-F8FB-AEFD-CC0B-6374C69E5B8E</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_estado" id="DABB170F-6643-7450-9761-E438AFD62ECC">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>F9459D1A-4CE0-37C4-B1A6-15B0DEDC0B3F</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre" id="0CA85A74-CE9E-BBB6-B4C3-5A15D49879C8">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>9FD590FA-B054-2D7F-930A-2B8144ED570F</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="orden" id="008DE8EC-5AB3-B3E9-C52C-93DD577EE79F">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>3C2126E8-1E42-19D2-4717-E691A6B57A62</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="95D28336-C938-2ED0-5649-7ED6DEE71AA4" name="ESTADO_PK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>4D05491A-D26F-0828-8993-645EF9471F4D</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="DABB170F-6643-7450-9761-E438AFD62ECC"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="248608F5-2BB7-15B5-0B70-B58F8398DE5B" name="ESTADO_NOMBRE_UN">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-16 20:00:54 UTC</createdTime>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0CA85A74-CE9E-BBB6-B4C3-5A15D49879C8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="BBE0FD62-1370-57F0-9F5D-F30486AB59BF" name="ESTADO_ORDEN_UN">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-16 20:00:54 UTC</createdTime>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="008DE8EC-5AB3-B3E9-C52C-93DD577EE79F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

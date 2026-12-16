@@ -1,0 +1,125 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="7606386F-5C4C-F653-C9EA-8CD2D9A30340" name="PEDIDO">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>853C7BFD-DF50-84D0-D68E-DA504BA708B7</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_pedido" id="C93E91A4-F763-29B7-7D1C-997ECFA334BF">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>6EDB898A-6634-6056-4E4E-DAECEEB9D9E1</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="codigo" id="AE778509-6343-92AD-5421-E10C7C174EC8">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>94A603FA-39E5-C57A-9A58-ABB3A809D406</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<ownDataTypeParameters>8,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fecha_entrega" id="52C3919F-8BD7-4C86-2DE0-50B6F74FFA13">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>A7CA0712-5643-FD9D-9A4A-EA476922D922</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_estado" id="4BCD5456-8EB7-A36B-52B3-1268E52F57B6">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>C5E0ADF6-5055-BFAF-3938-99B9BA0FB673</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="C7C845EE-F6C7-CE97-11E2-7F13AEB43609" referredColumn="DABB170F-6643-7450-9761-E438AFD62ECC"/>
+</associations>
+</Column>
+<Column name="rut_cliente" id="F91397A2-A9A0-7567-4968-70620DFEA8AD">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>57C5276E-97F1-3E0C-A5B6-9103AA8F0A8D</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>12</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="D89ED003-B796-0E7F-3E75-970536E56FF0" referredColumn="EF8D4C27-04F0-7F24-C3AF-0945F4328636"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="F936A1F4-9ECA-9C9C-4147-85F6B338D040" name="PEDIDO_PK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>13353B32-4364-6A38-DCBA-C3EC0C1C3ACC</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C93E91A4-F763-29B7-7D1C-997ECFA334BF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B9F1FDE5-B783-B6AE-724A-C41B63C63B1E" name="PEDIDO_CODIGO_UN">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-16 02:48:17 UTC</createdTime>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="AE778509-6343-92AD-5421-E10C7C174EC8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="54DB44D0-FE16-7F7C-0859-654B3AA6DAA3" name="PEDIDO_ESTADO_FK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>08A3C888-53DE-1B02-CE65-10B27E3770F6</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="4BCD5456-8EB7-A36B-52B3-1268E52F57B6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="DAEDD949-2257-C10B-3CBD-0AEC8D1B26A9" name="PEDIDO_CLIENTE_FK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>334A68ED-BF69-DDBA-59EA-26B85A386593</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="F91397A2-A9A0-7567-4968-70620DFEA8AD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

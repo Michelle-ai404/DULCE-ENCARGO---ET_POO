@@ -1,0 +1,91 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="10148066-BCF9-8DBD-9A5F-B3D79E2933D6" name="GALLETA">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>E22C29E8-E4F0-54D2-1763-CFF7DA63D01C</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<ordsAlias>galletas</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="cantidad" id="6C09F5E2-4ED7-3D70-58FF-A09DCF72484B">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>EDB32E81-2D77-5892-D5B1-E31EAC605B10</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tematica" id="A4B58051-DDA8-A8A7-0A9A-71581E2D2B81">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>D6211A27-785C-1B56-4804-A35FC1C68894</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="dedicatoria" id="0B7C2BA3-1765-C3AC-FAFE-A3839059637C">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>ACFD4467-7FEC-A13C-3A27-D991B3EBADAC</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>40,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_pedido" id="A8F70853-83BF-A114-E33D-F6E6600B50EE">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>26DA387C-A733-B4E3-F787-418AE0D79FB6</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="9EFACE36-5795-1D4F-F8E7-39ED3855B183" referredColumn="C93E91A4-F763-29B7-7D1C-997ECFA334BF"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="1CBF428F-42DA-8AD3-D6B0-1D137134ECE2" name="GALLETA_PK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>CE9CFFB2-2FF5-2FA2-7A5C-3DCABE82EB53</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A8F70853-83BF-A114-E33D-F6E6600B50EE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="5A6EC394-2C91-4007-38C4-564F972B439E" name="GALLETA_PEDIDO_FK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>38FE13E8-6224-BB39-9DF1-1A204628D12C</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A8F70853-83BF-A114-E33D-F6E6600B50EE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<RMDeletedMap class="oracle.dbtools.crest.model.xtdmapping.RMDeletedMap">
+<mappings itemClass="oracle.dbtools.crest.model.xtdmapping.XtdMapping">
+<delm id="23207C74-5D9EE76678BEB4B04FEE-4E25A7D15337" delID="B4B04FEE-9BCE-ED05-1B93-4E25A7D15337" oCont="E22C29E8-E4F0-54D2-1763-CFF7DA63D01C" oDP="B9B8FD8C-8214-1CE8-10CA-12AADC819617" oID="23207C74-101C-A650-AFC4-5D9EE76678BE" tCont="10148066-BCF9-8DBD-9A5F-B3D79E2933D6" tDP="8A27D2E7-0450-023C-91E0-D4C9B3927802" tID="B4B04FEE-9BCE-ED05-1B93-4E25A7D15337">
+</delm>
+</mappings>
+</RMDeletedMap>

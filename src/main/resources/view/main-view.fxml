@@ -37,6 +37,7 @@
             <padding><Insets top="10"/></padding>
             <Button text="Avanzar Estado" onAction="#avanzarEstadoPedido"/>
             <Button text="Eliminar" onAction="#eliminarPedido"/>
+            <Button text="Editar" onAction="#abrirFormularioEditar"/>
         </HBox>
     </bottom>
 </BorderPane>

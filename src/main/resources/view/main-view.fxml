@@ -16,6 +16,7 @@
             <Label text="Buscar pedido:"/>
             <TextField fx:id="txtBuscar" promptText="Código o cliente..." prefWidth="250"/>
             <Button text="+ Nuevo Pedido" onAction="#abrirFormularioNuevo"/>
+            <Button text="Editar" onAction="#abrirFormularioEditar"/>
         </HBox>
     </top>
 

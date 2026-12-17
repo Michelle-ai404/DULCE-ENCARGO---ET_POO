@@ -128,6 +128,34 @@ public class MainController {
     }
 
     @FXML
+    private void abrirFormularioEditar() {
+        Pedido seleccionado = tablaPedidos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Sin selección", "Selecciona un pedido de la tabla primero.");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/form-pedido.fxml"));
+            Scene scene = new Scene(loader.load());
+
+            FormPedidoController controlador = loader.getController();
+            controlador.setPedidoParaEditar(seleccionado);
+
+            Stage modal = new Stage();
+            modal.setTitle("Editar Pedido - Dulce Encargo");
+            modal.initModality(Modality.APPLICATION_MODAL);
+            modal.initOwner(tablaPedidos.getScene().getWindow());
+            modal.setScene(scene);
+            modal.setResizable(false);
+            modal.showAndWait();
+
+            cargarPedidos();
+        } catch (Exception e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir formulario", "No se pudo cargar la ventana: " + e.getMessage());
+        }
+    }
+
+    @FXML
     private void avanzarEstadoPedido() {
         Pedido seleccionado = tablaPedidos.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {

@@ -1,0 +1,72 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="A3E3E14A-F8FB-AEFD-CC0B-6374C69E5B8E" name="ESTADO">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:23:57 UTC</createdTime>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id estado" id="F9459D1A-4CE0-37C4-B1A6-15B0DEDC0B3F">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:26:51 UTC</createdTime>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre" id="9FD590FA-B054-2D7F-930A-2B8144ED570F">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:26:58 UTC</createdTime>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="orden" id="3C2126E8-1E42-19D2-4717-E691A6B57A62">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:27:02 UTC</createdTime>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="4D05491A-D26F-0828-8993-645EF9471F4D" name="ESTADO PK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:27:10 UTC</createdTime>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>F9459D1A-4CE0-37C4-B1A6-15B0DEDC0B3F</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

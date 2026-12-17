@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="PEDIDO CLIENTE FK" directorySegmentName="seg_0" id="334A68ED-BF69-DDBA-59EA-26B85A386593">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:35:46 UTC</createdTime>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<sourcePk>01CD4F1D-4B1D-2D77-C3C8-61AF6F9C4800</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>3B864785-9957-D4B4-A4EF-40C052875ACA</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>853C7BFD-DF50-84D0-D68E-DA504BA708B7</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

@@ -1,0 +1,90 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="B30052F1-78AE-F193-2BBD-550497CFC93F" name="TORTA">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>BE390099-C0FD-B1BD-0E31-216086ABFE23</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="porciones" id="C71B6E11-0713-B7D5-C72B-0943E5D6A091">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>1739906C-F39A-C697-3FD3-2FD20EF9DC38</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="sabor" id="C2AF6750-D2B6-88AE-8A6B-54D4C8A62BE6">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>1063759C-64E5-9F98-660B-ADCFED8D9C5E</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="dedicatoria" id="DB9737C4-A71C-9175-7D10-11AD3D8AFB3D">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>93EDCB06-BB66-819B-FBC2-F25EC23AEC67</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>40,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_pedido" id="24A5D98A-77F8-A006-B209-2B844B76923C">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>DF9F99B2-7356-CE54-17C7-F0F09DE8FDC5</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="575DCA02-D6E0-A863-85C2-8E26F2D2003E" referredColumn="C93E91A4-F763-29B7-7D1C-997ECFA334BF"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="3213F408-0235-2794-97AF-85666DEB24CA" name="TORTA_PK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>E599401A-AD0E-BCFA-5F4A-A27F33575FF9</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="24A5D98A-77F8-A006-B209-2B844B76923C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="0B76A773-DA78-D7C4-2EEE-46D62A42EF94" name="TORTA_PEDIDO_FK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>9A2339B9-5FC2-4E2B-75B5-2694E32E85BE</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="24A5D98A-77F8-A006-B209-2B844B76923C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

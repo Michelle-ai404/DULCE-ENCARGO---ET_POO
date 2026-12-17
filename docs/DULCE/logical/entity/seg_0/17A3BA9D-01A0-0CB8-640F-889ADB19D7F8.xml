@@ -1,0 +1,74 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="17A3BA9D-01A0-0CB8-640F-889ADB19D7F8" name="CUPCAKE">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:24:22 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="docenas" id="0CB9E90F-C615-D756-D370-72F7EF8568D6">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:30:28 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="glaseado" id="A5995437-199A-0935-7D66-D0E8E6B31188">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:30:39 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id pedido" id="CCD38152-2D20-B3B4-BD6B-3D8D1F57E4AD">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:40:46 UTC</createdTime>
+<generatorID>DEE55688-41DD-9D53-5C90-EFF90166F102</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<referedAttribute>6EDB898A-6634-6056-4E4E-DAECEEB9D9E1</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="3028B3AB-DFFC-FC74-C937-2145D2816B40" name="CUPCAKES PK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:30:51 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>CCD38152-2D20-B3B4-BD6B-3D8D1F57E4AD</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

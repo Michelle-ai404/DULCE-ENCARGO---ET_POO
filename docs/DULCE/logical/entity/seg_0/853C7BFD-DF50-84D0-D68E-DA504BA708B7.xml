@@ -1,0 +1,113 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="853C7BFD-DF50-84D0-D68E-DA504BA708B7" name="PEDIDO">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:24:08 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id pedido" id="6EDB898A-6634-6056-4E4E-DAECEEB9D9E1">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:28:00 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="codigo" id="94A603FA-39E5-C57A-9A58-ABB3A809D406">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:28:10 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<ownDataTypeParameters>8,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha entrega" id="A7CA0712-5643-FD9D-9A4A-EA476922D922">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:28:24 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="ESTADO id estado" id="C5E0ADF6-5055-BFAF-3938-99B9BA0FB673">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:33:11 UTC</createdTime>
+<generatorID>08A3C888-53DE-1B02-CE65-10B27E3770F6</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<referedAttribute>F9459D1A-4CE0-37C4-B1A6-15B0DEDC0B3F</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="CLIENTE rut" id="57C5276E-97F1-3E0C-A5B6-9103AA8F0A8D">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:35:46 UTC</createdTime>
+<generatorID>334A68ED-BF69-DDBA-59EA-26B85A386593</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<referedAttribute>FC30FF06-CCD6-4266-C307-E90E19ED77EC</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>12</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="13353B32-4364-6A38-DCBA-C3EC0C1C3ACC" name="PEDIDO PK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:28:46 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>6EDB898A-6634-6056-4E4E-DAECEEB9D9E1</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="CAA70362-116B-A177-D7FC-E9FCA5FD8D0C" name="PEDIDO CODIGO UN">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-16 02:49:48 UTC</createdTime>
+<generatorID>B9F1FDE5-B783-B6AE-724A-C41B63C63B1E</generatorID>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<usedAttributes>
+<attributeRef>94A603FA-39E5-C57A-9A58-ABB3A809D406</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

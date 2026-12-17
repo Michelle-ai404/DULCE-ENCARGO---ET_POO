@@ -1,0 +1,78 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="46B6F64B-8C44-5A31-A0D9-B8AF609FC1C3" name="CUPCAKE">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>17A3BA9D-01A0-0CB8-640F-889ADB19D7F8</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<ordsAlias>cupcakes</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="docenas" id="932B5338-149A-0C06-EE50-6D837BDF87B5">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>0CB9E90F-C615-D756-D370-72F7EF8568D6</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="glaseado" id="E4A754AA-B683-7A43-90BE-E88413D1F319">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>A5995437-199A-0935-7D66-D0E8E6B31188</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_pedido" id="92610059-D1E3-72CD-0ECA-9308D066DE59">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>CCD38152-2D20-B3B4-BD6B-3D8D1F57E4AD</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="3D5E3E94-91D0-ECFD-D7DD-50970470BB76" referredColumn="C93E91A4-F763-29B7-7D1C-997ECFA334BF"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="55B04763-5790-4C75-130B-FF6FAAC9154D" name="CUPCAKE_PK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>3028B3AB-DFFC-FC74-C937-2145D2816B40</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="92610059-D1E3-72CD-0ECA-9308D066DE59"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="7C2CB338-EB9D-E2BA-3335-F645C0BA0272" name="CUPCAKE_PEDIDO_FK">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:44:20 UTC</createdTime>
+<generatorID>DEE55688-41DD-9D53-5C90-EFF90166F102</generatorID>
+<ownerDesignName>MER_Dulce_Encargo</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="92610059-D1E3-72CD-0ECA-9308D066DE59"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

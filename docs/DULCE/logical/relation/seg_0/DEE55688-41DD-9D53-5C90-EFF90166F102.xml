@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="CUPCAKES PEDIDO FK" directorySegmentName="seg_0" id="DEE55688-41DD-9D53-5C90-EFF90166F102">
+<createdBy>admin</createdBy>
+<createdTime>2026-12-10 20:40:46 UTC</createdTime>
+<ownerDesignName>DULCE</ownerDesignName>
+<engineerTo>
+<item key="8A27D2E7-0450-023C-91E0-D4C9B3927802" value="true"/>
+</engineerTo>
+<sourcePk>13353B32-4364-6A38-DCBA-C3EC0C1C3ACC</sourcePk>
+<identifying>true</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>853C7BFD-DF50-84D0-D68E-DA504BA708B7</sourceEntity>
+<targetCardinalityString>1</targetCardinalityString>
+<targetEntity>17A3BA9D-01A0-0CB8-640F-889ADB19D7F8</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>
